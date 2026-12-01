@@ -1,0 +1,154 @@
+# ---------------------------------------------------------------------------
+# Golden evaluation set for the chatbot's RETRIEVAL step (app/rag.py::search).
+#
+#   Run:        python scripts/eval_rag.py
+#   Bootstrap:  python scripts/eval_rag.py --bootstrap
+#               (prints case stubs built from whatever is really in rag_chunks
+#                right now — paste them below and reword `question` to natural
+#                phrasing)
+#
+# Each case:
+#   id:         stable slug — used to line up cases across regression diffs
+#   question:   exactly what a visitor would type into the widget
+#   lang:       en | fr        (informational only, drives a per-language table)
+#   category:   member | publication | project | news | topical
+#                             | smalltalk | out_of_scope
+#   expect:
+#     should_answer:  true  -> best match MUST clear rag_similarity_threshold
+#                              (the chat would ask the local LLM)
+#                     false -> best match MUST stay below it
+#                              (small talk / off-topic -> static reply)
+#     source_types:   [] or list — a result counts as relevant only if its
+#                     source_type is in this list
+#     url_contains:   [] or substrings — a relevant result's metadata.url
+#                     must contain one of them
+#     title_matches:  [] or substrings (case-insensitive) — a relevant
+#                     result's title must contain one of them
+#   notes:        free text, why this case exists / caveats
+#
+# A case with an empty source_types / url_contains / title_matches has no
+# "relevant" result by definition (smalltalk, out_of_scope) — only its
+# should_answer gate is scored, not Hit@k / MRR.
+#
+# CAVEAT: some cases below assume the live database actually contains 5G /
+# edge-computing / IoT content and a confirmed member "Nourhene Mabrouk"
+# (both strongly implied by apps/web/lib/data/site.ts). If your DB differs,
+# fix or delete those cases — a red result there is the harness working, not
+# the retriever failing.
+# ---------------------------------------------------------------------------
+
+cases:
+  # ---- small talk / off-topic: must NOT reach the LLM --------------------
+  - id: smalltalk-hello-en
+    question: "hello"
+    lang: en
+    category: smalltalk
+    expect: { should_answer: false, source_types: [], url_contains: [], title_matches: [] }
+    notes: greeting -> static greeting reply
+
+  - id: smalltalk-thanks-fr
+    question: "merci beaucoup pour votre aide"
+    lang: fr
+    category: smalltalk
+    expect: { should_answer: false, source_types: [], url_contains: [], title_matches: [] }
+    notes: this exact phrase was the 0.35 -> 0.42 threshold-tuning trigger
+
+  - id: out-of-scope-weather-en
+    question: "What's the weather in Tunis today?"
+    lang: en
+    category: out_of_scope
+    expect: { should_answer: false, source_types: [], url_contains: [], title_matches: [] }
+    notes: nothing in the lab DB answers this
+
+  - id: out-of-scope-recipe-fr
+    question: "Donne-moi une recette de couscous"
+    lang: fr
+    category: out_of_scope
+    expect: { should_answer: false, source_types: [], url_contains: [], title_matches: [] }
+
+  # ---- members ---------------------------------------------------------------
+  - id: director-current-en
+    question: "Who is the current director of MEDIATRON?"
+    lang: en
+    category: member
+    expect:
+      should_answer: true
+      source_types: [member]
+      url_contains: ["/members/"]
+      title_matches: ["Nourhene Mabrouk"]
+    notes: site data — Nourhene Mabrouk, director since 2025
+
+  - id: member-profile-director-fr
+    question: "Qui est Nourhene Mabrouk ?"
+    lang: fr
+    category: member
+    expect:
+      should_answer: true
+      source_types: [member]
+      url_contains: ["/members/"]
+      title_matches: ["Nourhene Mabrouk"]
+
+  - id: members-phd-students-en
+    question: "Does the lab have PhD students working on networks?"
+    lang: en
+    category: member
+    expect:
+      should_answer: true
+      source_types: [member]
+      url_contains: ["/members/"]
+      title_matches: []
+    notes: any member chunk is acceptable here
+
+  # ---- topical (retrieval should surface real content) ---------------------
+  - id: topical-5g-en
+    question: "What research does MEDIATRON do on 5G networks?"
+    lang: en
+    category: topical
+    expect:
+      should_answer: true
+      source_types: [publication, project, news]
+      url_contains: []
+      title_matches: []
+    notes: 5G is a core axis (keywordMarquee)
+
+  - id: topical-network-slicing-fr
+    question: "Quels sont les travaux du laboratoire sur le network slicing ?"
+    lang: fr
+    category: topical
+    expect:
+      should_answer: true
+      source_types: [publication, project, news]
+      url_contains: []
+      title_matches: []
+
+  - id: topical-edge-computing-en
+    question: "Does the lab work on edge computing?"
+    lang: en
+    category: topical
+    expect:
+      should_answer: true
+      source_types: [publication, project, news]
+      url_contains: []
+      title_matches: []
+
+  - id: topical-iot-fr
+    question: "Avez-vous des travaux sur l'Internet des objets ?"
+    lang: fr
+    category: topical
+    expect:
+      should_answer: true
+      source_types: [publication, project, news]
+      url_contains: []
+      title_matches: []
+
+  - id: topical-uav-en
+    question: "Tell me about UAV network research at the lab."
+    lang: en
+    category: topical
+    expect:
+      should_answer: true
+      source_types: [publication, project, news]
+      url_contains: []
+      title_matches: []
+
+  # ---- TODO: paste `--bootstrap` output below and reword the questions ----

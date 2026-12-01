@@ -1,0 +1,60 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: mediatron_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mediatron}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mediatron}
+      POSTGRES_DB: ${POSTGRES_DB:-mediatron}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mediatron} -d ${POSTGRES_DB:-mediatron}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: mediatron_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-mediatron}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-mediatron123}
+    ports:
+      # Host-side ports remapped off 9000/9001 — on this machine those fall
+      # inside a Windows/Hyper-V "excluded port range" (see `netsh interface
+      # ipv4 show excludedportrange protocol=tcp`), which silently blocks
+      # Docker from binding them at all. The container still listens on
+      # 9000/9001 internally, so nothing inside the network needs to change.
+      - "20000:9000"
+      - "20001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mediatron_mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # web UI
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8025/api/v1/info"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
+  minio_data:

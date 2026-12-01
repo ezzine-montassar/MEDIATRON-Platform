@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-08-28T20:36:32.085587+00:00",
+  "settings": {
+    "embedding_model": "paraphrase-multilingual-mpnet-base-v2",
+    "embedding_dim": 768,
+    "k": 5,
+    "pool": 25,
+    "similarity_threshold": 0.42
+  },
+  "aggregate": {
+    "k": 5,
+    "overall": {
+      "n": 12,
+      "n_scored": 8,
+      "hit_at_k": 0.75,
+      "mrr": 0.75,
+      "recall": 0.75,
+      "gate_accuracy": 1.0,
+      "p50_latency_ms": 160.1,
+      "p95_latency_ms": 201.2
+    },
+    "by_category": {
+      "member": {
+        "n": 3,
+        "n_scored": 3,
+        "hit_at_k": 0.3333333333333333,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 137.8,
+        "p95_latency_ms": 138.7
+      },
+      "out_of_scope": {
+        "n": 2,
+        "n_scored": 0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 133.9,
+        "p95_latency_ms": 141.5
+      },
+      "smalltalk": {
+        "n": 2,
+        "n_scored": 0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 156.5,
+        "p95_latency_ms": 201.2
+      },
+      "topical": {
+        "n": 5,
+        "n_scored": 5,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 182.5,
+        "p95_latency_ms": 207.7
+      }
+    },
+    "by_lang": {
+      "en": {
+        "n": 7,
+        "n_scored": 5,
+        "hit_at_k": 0.8,
+        "mrr": 0.8,
+        "recall": 0.8,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 156.5,
+        "p95_latency_ms": 188.1
+      },
+      "fr": {
+        "n": 5,
+        "n_scored": 3,
+        "hit_at_k": 0.6666666666666666,
+        "mrr": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "gate_accuracy": 1.0,
+        "p50_latency_ms": 174.9,
+        "p95_latency_ms": 207.7
+      }
+    },
+    "false_fallback": [],
+    "false_confidence": [],
+    "misses": [
+      "director-current-en",
+      "member-profile-director-fr"
+    ]
+  },
+  "cases": [
+    {
+      "id": "smalltalk-hello-en",
+      "category": "smalltalk",
+      "lang": "en",
+      "scored": false,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.4001,
+      "should_answer": false,
+      "answered": false,
+      "gate_ok": true,
+      "latency_ms": 156.5,
+      "top_preview": [
+        "member:Bassem Khelifi (0.40)",
+        "member:Nada Bahri (0.40)",
+        "member:Khouloud Werghi (0.35)"
+      ]
+    },
+    {
+      "id": "smalltalk-thanks-fr",
+      "category": "smalltalk",
+      "lang": "fr",
+      "scored": false,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.3682,
+      "should_answer": false,
+      "answered": false,
+      "gate_ok": true,
+      "latency_ms": 201.2,
+      "top_preview": [
+        "member:Nada Bahri (0.37)",
+        "member:Dhia Bouazizi (0.32)",
+        "member:Bassem Khelifi (0.32)"
+      ]
+    },
+    {
+      "id": "out-of-scope-weather-en",
+      "category": "out_of_scope",
+      "lang": "en",
+      "scored": false,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.345,
+      "should_answer": false,
+      "answered": false,
+      "gate_ok": true,
+      "latency_ms": 133.9,
+      "top_preview": [
+        "member:Lamia Haddad (0.34)",
+        "member:Nourhene Mabrouk (0.34)",
+        "member:Lotfi Rekik (0.34)"
+      ]
+    },
+    {
+      "id": "out-of-scope-recipe-fr",
+      "category": "out_of_scope",
+      "lang": "fr",
+      "scored": false,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.3143,
+      "should_answer": false,
+      "answered": false,
+      "gate_ok": true,
+      "latency_ms": 141.5,
+      "top_preview": [
+        "member:Bassem Khelifi (0.31)",
+        "member:Rahma Lahmar (0.31)",
+        "member:Nada Bahri (0.30)"
+      ]
+    },
+    {
+      "id": "director-current-en",
+      "category": "member",
+      "lang": "en",
+      "scored": true,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.5111,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 138.7,
+      "top_preview": [
+        "member:Dhia Mejri (0.51)",
+        "member:Syrine Toumi (0.46)",
+        "member:Seif Dridi (0.46)"
+      ]
+    },
+    {
+      "id": "member-profile-director-fr",
+      "category": "member",
+      "lang": "fr",
+      "scored": true,
+      "first_relevant_rank": null,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "best_similarity": 0.6037,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 137.8,
+      "top_preview": [
+        "member:Ghazi Haddad (0.60)",
+        "member:Oussama Khelifi (0.59)",
+        "member:Lotfi Ouali (0.58)"
+      ]
+    },
+    {
+      "id": "members-phd-students-en",
+      "category": "member",
+      "lang": "en",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.5774,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 134.4,
+      "top_preview": [
+        "member:Rahma Sliti (0.58)",
+        "member:Lamia Chaabane (0.55)",
+        "publication:Transformer-Based Handover Optimisation for UAV-Assisted Networks (0.52)"
+      ]
+    },
+    {
+      "id": "topical-5g-en",
+      "category": "topical",
+      "lang": "en",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.6668,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 188.1,
+      "top_preview": [
+        "publication:Federated Learning Caching in Vehicular Edge Computing (0.67)",
+        "publication:Attention-Based Traffic Prediction for Massive IoT Deployments (0.64)",
+        "publication:Multi-Agent Spectrum Sharing in LoRaWAN Networks (0.64)"
+      ]
+    },
+    {
+      "id": "topical-network-slicing-fr",
+      "category": "topical",
+      "lang": "fr",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.5729,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 174.9,
+      "top_preview": [
+        "project:Network Slicing Optimization for Beyond-5G (0.57)",
+        "publication:Lightweight Service Placement in Vehicular Edge Computing (0.53)",
+        "publication:Quantum-Assisted Traffic Prediction in Cloud-Native RAN (0.50)"
+      ]
+    },
+    {
+      "id": "topical-edge-computing-en",
+      "category": "topical",
+      "lang": "en",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.5141,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 182.5,
+      "top_preview": [
+        "publication:Graph Neural Network Spectrum Sharing for Massive IoT Deployments (0.51)",
+        "publication:Transformer-Based Handover Optimisation for UAV-Assisted Networks (0.50)",
+        "project:Secure Edge Intelligence for Industrial IoT (0.50)"
+      ]
+    },
+    {
+      "id": "topical-iot-fr",
+      "category": "topical",
+      "lang": "fr",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.532,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 207.7,
+      "top_preview": [
+        "publication:Federated Learning Network Slicing in 6G Non-Terrestrial Networks (0.53)",
+        "publication:Digital Twin Intrusion Detection for Satellite-IoT Access (0.51)",
+        "publication:Quantum-Assisted Coverage Planning for O-RAN Architectures (0.51)"
+      ]
+    },
+    {
+      "id": "topical-uav-en",
+      "category": "topical",
+      "lang": "en",
+      "scored": true,
+      "first_relevant_rank": 1,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "best_similarity": 0.686,
+      "should_answer": true,
+      "answered": true,
+      "gate_ok": true,
+      "latency_ms": 160.1,
+      "top_preview": [
+        "publication:Attention-Based Channel Estimation in Smart City Infrastructures (0.69)",
+        "project:UAV-Assisted Emergency Communication Networks (0.63)",
+        "publication:Lightweight Spectrum Sharing in Smart City Infrastructures (0.59)"
+      ]
+    }
+  ]
+}

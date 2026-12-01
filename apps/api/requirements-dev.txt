@@ -1,0 +1,8 @@
+# Test-only dependencies (kept out of requirements.txt so a production
+# install stays lean). Install with:
+#   python -m pip install -r requirements-dev.txt
+#
+# httpx / anyio / starlette come in transitively via fastapi and are what
+# fastapi.testclient.TestClient needs — no extra entry required here.
+pytest==8.3.3
+pytest-cov==5.0.0

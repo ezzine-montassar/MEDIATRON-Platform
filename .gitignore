@@ -1,0 +1,25 @@
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Env files
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run logs
+*.log
+
+# RAG eval runs — keep the committed baseline, ignore ad-hoc run outputs
+apps/api/scripts/runs/*
+!apps/api/scripts/runs/baseline.json
