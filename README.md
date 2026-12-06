@@ -102,8 +102,8 @@ infra/
 ### 1. Configure
 
 ```bash
-git clone https://github.com/<your-account>/MEDIATRON-Platform-public.git
-cd MEDIATRON-Platform-public
+git clone https://github.com/ezzine-montassar/MEDIATRON-Platform.git
+cd MEDIATRON-Platform
 
 cp infra/.env.example infra/.env
 cp apps/api/.env.example apps/api/.env
